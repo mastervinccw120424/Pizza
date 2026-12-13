@@ -1,0 +1,78 @@
+# Pizza Pie Quest — Slice • Solve • Learn!
+
+A Grade 6 pie-graph adventure game in plain HTML, CSS and JavaScript. No server, account, library or internet needed.
+
+## Run it
+- **Easiest:** double-click `pizza-pie-quest-single.html` (everything is inside this one file).
+- **Project version:** unzip the whole folder, then open `index.html` in Chrome, Edge, Firefox or Safari.
+- **Phones and tablets:** opening local HTML files is awkward, especially on iPhone. Upload the folder to any static web host (GitHub Pages, Netlify, a school server) and open the link.
+- Local server (optional): `python3 -m http.server`, then visit `http://localhost:8000`.
+
+## Landscape on phones
+Phones are asked to play sideways. On most Android browsers, **PLAY** switches to full screen and locks landscape. iPhones do not let a web page rotate the screen, so a "Turn your phone sideways" screen appears (with a "Play upright instead" link for anyone who cannot rotate). Code: `js/orientation.js`.
+
+## If it does not work
+Open the file or link in **Chrome** or **Safari**, not in a file preview inside Messenger, Files or another app (previews often do not run games). On a computer, unzip the folder before opening `index.html`.
+
+## Folder map
+| File | Contents |
+|---|---|
+| `js/config.js` | passing score, attempts, stars, coins, level names, colors, mascot images, research mode |
+| `js/questions.js` | all datasets (numbers) |
+| `js/levels/level1.js … level6.js` | question wording, hints, explanations and activity of each level |
+| `js/assessment.js` | final assessment and pretest/posttest questions |
+| `js/pie-chart.js` | pie math and SVG drawing |
+| `js/levels.js` | level map, attempts, feedback, resume, results |
+| `js/widgets.js` | answer controls |
+| `js/storage.js`, `rewards.js`, `scoring.js` | saving, badges/coins, answer checking |
+| `js/settings.js`, `profile.js`, `tutorial.js`, `results.js` | those screens |
+| `js/navigation.js`, `art.js`, `audio.js`, `app.js` | screen manager, artwork, sound, start-up |
+| `css/` | design, animations, responsive layouts |
+
+After any edit, run `python3 tools/build-single.py` to refresh the single file.
+
+## Change the passing score
+In `js/config.js` change `passingScore: 70`. The guide, level screens, stars and unlocking follow it. `starScores` sets the 2- and 3-star marks (keep them above the passing score).
+
+Question credit: first try 100%, second 70%, third 50%, otherwise 0 (`attemptScores`).
+
+## Edit questions and datasets
+1. Numbers are in `js/questions.js`. Most answers, graphs and worked solutions are calculated from them.
+2. Some **wording and answer choices are written by hand** and assume a pattern (for example Level 3 asks about Cheese + Hawaiian; Level 5 assumes Cheese is largest and Vegetable smallest; the assessment assumes its first listed item is larger than its second). After changing data, read through that level and play it.
+3. Keep names of categories unchanged unless you also update the level file (questions refer to them).
+4. Percentage datasets must total 100. Level 2 angles must be multiples of 6°. Choose totals that give whole numbers of people and pizzas.
+5. Run `node tests/test-math.js`.
+
+The answer key in `tests/e2e.js` is typed by hand, so update it when you change numbers.
+
+## How progress is saved
+Progress is stored in the browser's `localStorage` under `pizzaPieQuest.save.v1`: profile, best score and stars per level, the unfinished level or assessment, assessment results, research scores and settings. Unlocked levels, badges and coins are calculated from the level results, so they cannot be paid twice or get out of step.
+
+- Saved per browser and per device. One save slot: pupils sharing a device share progress (reset between pupils, or use separate browser profiles).
+- Clearing browser data or using private mode can erase it. Moving or renaming local files may also start a new save in some browsers.
+- Damaged data is replaced with safe defaults. If storage is blocked, the game still runs and shows a warning.
+- **Settings → Reset game progress** asks for confirmation and keeps your settings.
+
+## Research mode (optional, off by default)
+Set `researchMode: true` in `js/config.js`. The menu gains **Research Tests**: a pretest and posttest (the same 12-item form, different numbers from the final assessment), each recorded once, with no feedback and no effect on game progress. The items have not been validated for reliability or difficulty, scores stay on the device (no export), and a score gain alone does not show that the game caused learning.
+
+## Custom artwork
+The chef, background, buttons and reward icons in `assets/images/` were cut from the art sheet supplied by the project owner. To replace one, keep the same file name (`chef.webp`, `kingdom.webp`, `btn-*.webp`, `icon-*.webp`) and rebuild the single file. Per-mood mascot pictures can be set with `chefImages` in `js/config.js`. Level badges are SVG; sounds and music are generated by the browser. The Fredoka font is under the SIL Open Font License (`assets/fonts/OFL-LICENSE.txt`).
+
+## Tests
+- `node tests/test-math.js` — datasets total 100% and 360°, rounding, answer checking, damaged saves.
+- `node tests/e2e.js` — full playthrough in a headless browser (needs Playwright).
+- `node tests/responsive.js` — screens at 320 to 1920 px, portrait and landscape, normal and extra-large text.
+
+## Known limitations
+- Tested in headless **Chromium only**. Not yet tried on real iPhones, Android phones, tablets, Safari, Firefox or Edge. Sound and finger-dragging need a real-device check.
+- The Level 2 title and the Level 5 written answer are checked by keywords, not understood. A teacher should treat them as practice; a good unusual sentence may be rejected, and an odd one may pass.
+- English only.
+- Answers are in the page code, so this is not a secure exam tool.
+- Have a mathematics teacher review all questions before classroom use.
+
+## Look and feel (UI kit)
+- All frames, chips, buttons, dialogue bubbles and headers share one style in `css/ui-kit.css` (dark-brown outline, glossy fill, wooden header, cream paper). Change the colors at the top (`:root`) and every screen follows.
+- There are no emoji anywhere. All small pictures come from one icon set in `js/icons.js` (lock, check, book, map, and so on) and the 8 player avatars. Write `:lock:` inside any text to show the lock icon.
+- Text is larger by default (112%), the dialogue bubble is very large and bold, and the chef is bigger. Settings has A / A+ / A++ for even bigger text.
+- Honest note: the icons, avatars and the purple level 6 boss are drawn in code (vector). They match each other, but they are simpler than the painted chef, logo and background. To use painted art, replace the pictures in `assets/images` or tell the maker which ones to swap.

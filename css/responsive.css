@@ -1,0 +1,119 @@
+/* ===== RESPONSIVE LAYOUTS (base styles are for phones in portrait) ===== */
+@media (max-width:359px){
+  .choices:not(.long){grid-template-columns:minmax(0,1fr)}
+  .stop .badge{display:none}
+  .build-row{grid-template-columns:auto 1fr auto auto}
+  .build-name{grid-column:1/-1}
+  .match label{grid-template-columns:minmax(0,1fr)}
+  .logo-board{padding-inline:1rem}
+}
+/* tablets, desktops and wide phones */
+@media (min-width:700px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .split.chef-side{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .split.chef-side .chef-says{flex-direction:column}
+  .split.chef-side .bubble::before{display:none}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stop::after{display:none}
+  .menu-body{flex-direction:row;justify-content:center;gap:3rem}
+}
+@media (min-width:1000px){
+  .path{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .split.play{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .stats b{font-size:1.7rem}
+}
+/* narrow builder column (any device or text size): flavor name gets its own line */
+.builder{container-type:inline-size}
+@container (max-width:21rem){
+  .build-row{grid-template-columns:auto 1fr auto auto}
+  .build-name{grid-column:1/-1}
+}
+/* upright screens: show the whole bottom of the kingdom and fade it into the sky */
+@media (orientation:portrait){
+  #scenery{background:linear-gradient(180deg,#2e9be8,#bfe8ff 60%,#6fbd45)}
+  #scenery img{height:62%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%);mask-image:linear-gradient(180deg,transparent,#000 28%)}
+}
+/* phones: title goes under Back/Home, game bar stays tidy */
+@media (max-width:559px){
+  .topbar{grid-template-columns:auto auto;justify-content:space-between}
+  .topbar .ribbon{grid-row:2;grid-column:1/-1}
+  .topbar>.img-btn.home{grid-column:2;grid-row:1}
+}
+@media (max-width:430px){
+  .hud{gap:.25rem}
+  .chip{padding:.2rem .5rem;font-size:.85rem;white-space:nowrap}
+  .hud .img-btn,.topbar .img-btn{--h:2.5rem}
+  .actions .img-btn{--h:2.8rem}
+}
+@media (max-width:359px){ .chip{font-size:.75rem;padding:.15rem .35rem} }
+/* ===== phones held sideways (the main way to play on a phone) ===== */
+@media (orientation:landscape) and (max-height:500px){
+  #app{padding-block:max(.3rem,env(safe-area-inset-top)) max(.4rem,env(safe-area-inset-bottom))}
+  .screen{gap:.4rem}
+  .chef,.chef-says .chef,.story-stage .chef,.result .chef{width:min(8.5rem,30vh)}
+  .with-chef .chef{width:3.6rem}
+  .bubble{font-size:clamp(1.15rem,2.4vw,1.5rem);padding:.6rem 1rem}
+  .pie,.builder-stage{width:min(100%,12.5rem)}
+  .topbar{grid-template-columns:auto minmax(0,1fr) auto}
+  .topbar .ribbon{grid-row:auto;grid-column:auto;font-size:1.15rem;padding:.2rem .9rem}
+  .topbar>.img-btn.home{grid-column:auto;grid-row:auto}
+  .topbar .img-btn,.hud .img-btn{--h:2.5rem}
+
+  /* main menu: logo and chef on the left, buttons on the right */
+  .screen-menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:1rem;min-height:calc(100dvh - .8rem)}
+  .screen-menu .logo{grid-column:1;grid-row:1;align-self:end}
+  .screen-menu .menu-body{display:contents}
+  .screen-menu .menu-art{grid-column:1;grid-row:2;align-self:start}
+  .screen-menu .menu-art .chef{width:min(8rem,27vh)}
+  .screen-menu .menu-buttons{grid-column:2;grid-row:1/3;justify-self:center;gap:.3rem}
+  .screen-menu .notice{grid-column:1/-1}
+  .logo-board{font-size:1.7rem;flex-direction:row;gap:.4rem;padding:.35rem .8rem .7rem}
+  .logo-tag{font-size:.8rem}
+  .menu-buttons .btn,.menu-buttons .btn.huge{min-height:2.4rem;padding-block:.15rem;font-size:1rem;margin-bottom:3px}
+  .menu-buttons .img-btn.play{--h:min(3.8rem,18vh)}
+  .menu-row{max-width:16rem}
+  .menu-row .img-btn{--h:2.5rem}
+  .menu-buttons .img-btn.continue{--h:2.8rem}
+
+  .screen-splash{gap:.3rem}
+  .screen-splash .chef{width:min(5rem,22vh)}
+
+  /* game screen: compact bar, graph stays in view while answering */
+  .screen-play{gap:.3rem}
+  .level-title{font-size:.95rem}
+  .dots span{width:.9rem;height:.9rem;font-size:.6rem}
+  .split.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+  .split.play .visual{position:sticky;top:.3rem;max-height:calc(100dvh - .6rem);overflow:auto}
+  .panel{padding:.6rem;gap:.45rem;border-radius:1rem}
+  .question h2{font-size:1.05rem}
+  .choice{min-height:2.6rem;padding:.3rem .5rem;font-size:.95rem}
+  .btn{min-height:2.6rem;padding-block:.3rem}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .stop::after{display:none}
+}
+/* narrow phones: let the 4-column order ticket shrink */
+@media (max-width:430px){
+  .ticket table.data{font-size:min(.9rem,4vw);table-layout:fixed}
+  .ticket table.data th,.ticket table.data td{padding:.35rem .1rem}
+  .ticket table.data th:first-child{width:38%}
+  .ticket .swatch{display:none}
+}
+/* short screens (phones sideways): trim extras so everything fits without scrolling */
+@media (max-height:500px){
+  .final-gate{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:.3rem}.final-gate h2{font-size:1rem}.final-gate p{display:none}
+  .stop .pizza-token{width:2.6rem;height:2.6rem;font-size:1.2rem}.stop button{flex-direction:row;padding:.3rem}.stop-text em{display:none}
+  .stop-text b{font-size:.9rem}.stars img{width:1.1rem}
+  .result .player,.result .completed,.result .muted{display:none}.big-score{font-size:1.5rem}
+  .result .chef{display:none}.bubble.solo{padding:.3rem .6rem}
+  .step-tag,.muted{display:none}.build-row{padding:0 .3rem}.build-row .btn{min-height:2.2rem}.build-name{min-height:2rem}
+  .question .choices.long .choice{min-height:2.2rem}
+  .tutorial-step,.screen-tutorial .muted{display:none}
+}
+
+/* phones sideways: table and pie side by side so the whole ticket is visible */
+@media (orientation:landscape) and (max-height:500px){
+  .ticket{display:grid;grid-template-columns:minmax(0,1fr) 5.6rem;align-items:center;gap:.4rem}
+  .ticket .pie{width:5.6rem;max-width:none}
+  .ticket table.data{font-size:.85rem}
+  .ticket table.data th,.ticket table.data td{padding:.2rem .2rem}.ticket .swatch{margin-right:.2rem}
+}
